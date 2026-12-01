@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>日文 B1 期末考複習題｜互動自我測驗</title>
+    <style>
+        :root {
+            --ink: #24324a;
+            --muted: #65738a;
+            --line: #dce3ed;
+            --blue: #315ca8;
+            --pale: #f3f6fb;
+            --green: #e8f6ee;
+            --red: #fff0ee;
+            --gold: #fff7df
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--pale);
+            color: var(--ink);
+            font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Hiragino Sans", sans-serif
+        }
+
+        header {
+            background: linear-gradient(130deg, #203c70, #416dad);
+            color: white;
+            padding: 30px max(18px, calc((100vw - 1050px)/2))
+        }
+
+        h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            margin: 0
+        }
+
+        header p {
+            margin: 8px 0;
+            color: #e4ecfa
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .links a {
+            color: white;
+            background: #ffffff20;
+            border: 1px solid #ffffff66;
+            border-radius: 999px;
+            padding: 7px 13px;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1050px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .intro,
+        .section,
+        .question {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 17px;
+            margin: 12px 0
+        }
+
+        .intro {
+            background: #fff
+        }
+
+        .intro strong {
+            color: var(--blue)
+        }
+
+        .tools {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f3f6fbea;
+            backdrop-filter: blur(8px);
+            padding: 10px 0;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .tools button,
+        .check {
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            background: var(--blue);
+            color: white;
+            font: inherit;
+            cursor: pointer
+        }
+
+        .tools button.secondary {
+            background: #e6ebf3;
+            color: var(--ink)
+        }
+
+        .score {
+            font-weight: 700;
+            padding: 9px 12px
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin: 0 0 4px
+        }
+
+        .section p {
+            color: var(--muted);
+            margin: 0
+        }
+
+        .question {
+            scroll-margin-top: 90px
+        }
+
+        .qtitle {
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .qtitle .num {
+            color: var(--blue);
+            margin-right: 5px
+        }
+
+        .jp {
+            font-size: 16px
+        }
+
+        .translation {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px
+        }
+
+        .options {
+            display: grid;
+            gap: 7px
+        }
+
+        .option {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer
+        }
+
+        .option:hover {
+            background: #f7f9fc
+        }
+
+        .option input {
+            margin-top: 5px;
+            accent-color: var(--blue)
+        }
+
+        .result {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px
+        }
+
+        .result.show {
+            display: block
+        }
+
+        .result.ok {
+            background: var(--green)
+        }
+
+        .result.no {
+            background: var(--red)
+        }
+
+        .ans {
+            font-weight: 700
+        }
+
+        .explain {
+            color: #4b596e
+        }
+
+        .done .question.unanswered {
+            border-color: #d99231
+        }
+
+        .foot {
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 20px
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                padding: 12px
+            }
+
+            .question,
+            .section,
+            .intro {
+                padding: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>日文 B1 期末考｜複習題</h1>
+        <p>照你這次問過、寫過的題型整理。先自己選答案，再按「批改」；每題會顯示正解、翻譯和一句判斷理由。</p>
+        <nav class="links"><a
+                href="./index2.html">↗
+                文法總整理</a><a href="#quiz">↓ 開始作答</a></nav>
+    </header>
+    <main class="wrap" id="quiz">
+        <div class="intro"><strong>考前用法：</strong>先遮住解析作答；不確定也先選一個。批改後，把錯題的「接續／助詞／意思」說出來，比重讀整頁有效。</div>
+        <div class="tools"><button id="grade">批改全部</button><button class="secondary" id="show">顯示全部答案</button><button
+                class="secondary" id="reset">清除重做</button><span class="score" id="score">尚未批改</span></div>
+        <section class="section">
+            <h2>一、そうです・ておく・てしまう・ことになっている</h2>
+            <p>先辨認：看起來／聽說／快要；事先準備／維持原狀；做完或懊悔；規定或安排。</p>
+        </section>
+        <div id="questions"></div>
+        <footer class="foot">小提醒：家人對自己做好事，用「〜てくれました」很自然；「くださいました」是對對方表示尊敬。</footer>
+    </main>
+    <script>
+        const groups = [
+            {
+                title: '一、そうです・ておく・てしまう・ことになっている', items: [
+                    ['この時計はどう？「その時計は高＿＿＿よ。」', '這支手錶怎麼樣？「看起來很貴喔。」', ['そう', 'そうだ', 'そうな', 'そうに'], 'そうだ', 'い形容詞去い＋そうだ：高い→高そうだ。這裡是外觀推測。'],
+                    ['道が混んでいて、来＿＿＿。', '路上塞車，聽起來好像來不了。', ['そうです', 'そうにありません', 'そうなです', 'そうだそうです'], 'そうにありません', '動詞ます形去ます＋そうにありません＝看起來不會……；来ます→来そうにありません。'],
+                    ['今年の夏はあまり暑くない＿＿＿。', '聽說今年夏天不太熱。', ['そうです', 'そうなです', 'そうにです', 'そうだです'], 'そうです', '傳聞「そうです」前接普通形；い形容詞保留否定：暑くないそうです。'],
+                    ['西川さんのお姉さんは優し＿＿＿ね。', '西川小姐的姊姊看起來很溫柔呢。', ['そうです', 'そうなです', 'そうにです', 'そうだそうです'], 'そうです', '樣態：い形容詞去い＋そうです。優しい→優しそうです。'],
+                    ['あっ、モップが倒れ＿＿＿。', '啊，拖把快倒了。', ['そうです', 'そうなです', 'そうにです', 'そうだそうです'], 'そうです', '動詞ます形去ます＋そうです：倒れます→倒れそうです，表示眼看就要發生。'],
+                    ['ナダポンさんは30分くらい遅れる＿＿＿よ。', '聽說納達蓬先生會晚大約三十分鐘。', ['そうです', 'そうなです', 'そうにです', 'そうだそうです'], 'そうです', '遅れる是普通形動詞，接傳聞そうです：遅れるそうです。'],
+                    ['まだ使うので、鍋を出して＿＿＿ください。', '因為還要用，請先把鍋拿出來放著。', ['しまって', 'おいて', 'みて', 'あって'], 'おいて', 'Vておく＝事先準備；出しておいて＝先拿出來備著。'],
+                    ['このパソコンは古いですから、壊れて＿＿＿かもしれません。', '這台電腦很舊，可能會壞掉。', ['おく', 'しまう', 'みる', 'ある'], 'しまう', '〜てしまう可表示不理想的結果；壊れてしまう＝壞掉（令人遺憾）。'],
+                    ['もうすぐ友達の誕生日ですから、プレゼントを買って＿＿＿ます。', '朋友生日快到了，所以我先買好禮物。', ['しまい', 'おき', 'み', 'あり'], 'おき', '買っておきます＝事先買好、預先準備。'],
+                    ['燃えないゴミは水曜日に出す＿＿＿なっています。', '不可燃垃圾規定在星期三丟。', ['ように', 'ことに', 'ために', 'そうに'], 'ことに', '規則／制度：V普通形＋ことになっています。'],
+                    ['今日中に仕事をして＿＿＿と思っています。', '我打算今天之內把工作做完。', ['しまおう', 'おこう', 'みよう', 'なろう'], 'しまおう', 'する→してしまう（做完），意向形是してしまおう；表示打算完成。'],
+                ]
+            },
+            {
+                title: '二、條件形・ように・ために', items: [
+                    ['質問が＿＿＿、いつでも聞いてください。', '如果有問題，請隨時問。', ['あると', 'あれば', 'あって', 'あるならばです'], 'あれば', 'ある→あれば；「有問題的話」是自然條件。'],
+                    ['都合が＿＿＿、一緒に行きませんか。', '如果你方便的話，要不要一起去？', ['いいなら', 'よければ', 'よいならば', 'よくて'], 'よければ', 'いい的ば形是不規則：いい→よければ。固定記：都合がよければ＝如果方便。'],
+                    ['この学校を卒業＿＿＿、専門学校に進学したいです。', '這所學校畢業後，我想升讀專門學校。', ['すれば', 'すると', 'して', 'しなければ'], 'すれば', 'する→すれば。條件形ば可表示「如果……就……」。'],
+                    ['上手に弾ける＿＿＿、毎日ギターを練習します。', '為了能彈得好，我每天練吉他。', ['ために', 'ように', 'ことに', 'そうに'], 'ように', '能力／希望達成的狀態（弾ける）＋ように；「ために」通常接自主動作目標。'],
+                    ['日本語を勉強する＿＿＿、日本へ来ました。', '為了學日文，我來日本了。', ['ように', 'ために', 'ことに', 'そうに'], 'ために', '為了做某個自主動作「學日文」：V辞書形＋ために。'],
+                    ['ゴミは分けてから捨てる＿＿＿してください。', '請養成先分類再丟垃圾的習慣。', ['ことに', 'ように', 'ために', 'そうに'], 'ように', 'V辞書形＋ようにしてください＝請做到／請養成……。'],
+                    ['うちへ＿＿＿、すぐ休みたいです。', '回家之後，我想立刻休息。', ['帰れば', '帰ったら', '帰ると', '帰って'], '帰ったら', 'たら常用於「做完某事後，接自己的意志／希望」；帰ったらすぐ休みたい。'],
+                ]
+            },
+            {
+                title: '三、授受：あげる・くれる・もらう・敬語', items: [
+                    ['私は友達＿＿自転車を貸してもらいました。', '朋友把腳踏車借給我了。', ['が', 'に', 'を', 'で'], 'に', 'もらう的給予者用に：我從朋友那裡得到「借車」這個幫助。'],
+                    ['母＿＿ハンバーグを作ってもらいました。', '我請媽媽幫我做漢堡排。', ['が', 'に', 'を', 'で'], 'に', '〜てもらう：做的人（給予者）用に；受惠者「我」常省略。'],
+                    ['課長＿＿この時計をいただきました。', '我從課長那裡收到了這支手錶。', ['が', 'に', 'を', 'で'], 'に', 'いただく是もらう的謙讓語；來源／給予者用に。'],
+                    ['課長＿＿私にこの時計をくださいました。', '課長送了這支手錶給我。', ['が', 'に', 'を', 'で'], 'が', 'くださる／くれる句型中，給予者是主語，用が；受惠者用に。'],
+                    ['病気のとき、友達＿＿料理を作ってくれました。', '生病時，朋友替我做了料理。', ['が', 'に', 'を', 'で'], 'が', '〜てくれる：別人為我做事，做的人是主語，用が。'],
+                    ['僕がカルロスさん＿＿自転車＿＿直してあげるよ。', '我來幫卡洛斯修腳踏車。', ['に／を', 'が／に', 'を／が', 'で／を'], 'に／を', 'あげる：我為別人做；接受幫助者用に，動作對象用を。'],
+                    ['子どものころ、祖母＿＿よくお菓子を作ってくれました。', '小時候，祖母常常做點心給我。', ['が', 'に', 'を', 'で'], 'が', '祖母是做的人，所以用が。對自己的家人通常用くれました，不用尊敬語くださいました。'],
+                    ['先生＿＿日本語の小説を貸してくださいました。', '老師借了日文小說給我。', ['が', 'に', 'を', 'で'], 'が', 'くださいました是くれました的尊敬語；給予者（先生）用が。'],
+                    ['友達がなかなか本を返して＿＿、困っています。', '朋友一直不還書，我很困擾。', ['くれなくて', 'もらわなくて', 'あげなくて', 'くださいなくて'], 'くれなくて', '朋友沒有做「對我有益」的事：返してくれない；否定て形是くれなくて。'],
+                ]
+            },
+            {
+                title: '四、助詞與句型搭配', items: [
+                    ['店＿＿着いたら、タイムカードを押してください。', '到店裡之後，請打卡。', ['に', 'で', 'を', 'が'], 'に', '着く表示抵達某地，目的地用に：店に着く。'],
+                    ['調理場＿＿働くときは、この帽子をかぶってください。', '在廚房工作的時候，請戴這頂帽子。', ['に', 'で', 'を', 'が'], 'で', '動作發生的場所用で：在廚房工作＝調理場で働く。'],
+                    ['伝票はみんな＿＿見えるように、こちらに貼ってください。', '請把收據貼在這裡，讓大家都看得到。', ['が', 'に', 'を', 'で'], 'に', '見える的觀看者用に：みんなに見える＝對大家而言看得見。'],
+                    ['何＿＿わからないことがありますか。', '有什麼不懂的地方嗎？', ['に', 'か', 'を', 'が'], 'か', '何か＝某些／什麼；何に＝對什麼，不符合這句意思。'],
+                    ['シフト＿＿代わってもらいたいときは、どうしたらいいですか。', '想請人替我換班時，該怎麼辦？', ['が', 'を', 'に', 'で'], 'を', '代わる的對象用を：シフトを代わる。'],
+                    ['三日前＿＿紙＿＿書いて、店長＿＿渡してください。', '請三天前寫在紙上，交給店長。', ['に／に／に', 'で／を／が', 'を／で／に', 'に／で／を'], 'に／に／に', '期限「三日前に」；寫在紙上「紙に書く」；交給某人「店長に渡す」。'],
+                    ['このスプーンとフォークを引き出し＿＿しまってください。', '請把這些湯匙和叉子收進抽屜。', ['に', 'で', 'を', 'が'], 'に', 'しまう表示收進某處，目的地用に：引き出しにしまう。'],
+                    ['あ、しょうゆ＿＿なくなりそう！', '啊，醬油好像快沒了！', ['が', 'を', 'に', 'で'], 'が', 'なくなる是「不見／用完」的自動詞，消失的東西用が。'],
+                    ['お客様、こちらのいす＿＿おかけください。', '客人，請坐這張椅子。', ['に', 'で', 'を', 'が'], 'に', '慣用說法：いすに座る／おかけになる；此處用に。'],
+                    ['席＿＿空きましたら、すぐご案内します。', '座位空出來後，我們馬上帶您入座。', ['が', 'を', 'に', 'で'], 'が', '空く是自動詞，空出來的座位是主語，用が。'],
+                ]
+            },
+            {
+                title: '五、尊敬語・謙讓語・形容詞變化', items: [
+                    ['先生は交流会の木村さんを＿＿か。', '老師認識交流會的木村先生嗎？', ['ご存じです', 'ご存じします', 'お知りです', 'ご存じになります'], 'ご存じです', '「知道／認識」的尊敬說法是ご存じです；問長輩用尊敬語。'],
+                    ['課長はいつもどんな映画を＿＿か。', '課長平常看哪一類電影呢？', ['ご覧になります', 'ご覧します', 'お見になります', '見られますかです'], 'ご覧になります', '見る的尊敬語：ご覧になります。謙讓語「拝見します」是自己看。'],
+                    ['本田先生は明日から旅行に＿＿。', '本田老師從明天起要去旅行。', ['いらっしゃいます', 'おっしゃいます', '申します', 'なさいますか'], 'いらっしゃいます', 'いらっしゃる＝去／來／在的尊敬語；おっしゃる是「說」。'],
+                    ['社長はよく写真を＿＿そうです。', '聽說社長常常拍照。', ['お撮りになる', 'お撮りする', '撮らせる', '撮ってあげる'], 'お撮りになる', '尊敬語「お＋ます形去ます＋になる」：撮ります→お撮りになる。'],
+                    ['お客様、荷物を＿＿。', '客人，我來替您拿行李。', ['お持ちします', 'お持ちになります', '持っていただきます', '持ってください'], 'お持ちします', '自己替客人做事，用謙讓語お＋ます形去ます＋します。'],
+                    ['玉ねぎを＿＿切ります。', '把洋蔥切薄。', ['薄く', '薄い', '薄くて', '薄さ'], '薄く', 'い形容詞修飾動詞：去い＋く；薄い→薄く切る。'],
+                    ['野菜を＿＿洗いましょう。', '把蔬菜洗乾淨吧。', ['きれいに', 'きれいく', 'きれいな', 'きれいで'], 'きれいに', 'な形容詞修飾動詞用に：きれいに洗う。'],
+                    ['野菜を半分＿＿切ってください。', '請把蔬菜切成兩半。', ['に', 'で', 'を', 'が'], 'に', '變成某種狀態／數量的結果用に：半分に切る。'],
+                ]
+            }
+        ];
+        const root = document.getElementById('questions'); let n = 0;
+        for (const group of groups) {
+            const section = document.createElement('section'); section.className = 'section'; section.innerHTML = `<h2>${group.title}</h2><p>${group.items.length} 題</p>`; root.append(section);
+            for (const [prompt, translation, opts, answer, why] of group.items) {
+                n++; const q = document.createElement('article'); q.className = 'question'; q.dataset.answer = answer; q.dataset.why = why;
+                q.innerHTML = `<div class="qtitle"><span class="num">${n}.</span><span class="jp">${prompt}</span></div><div class="translation">${translation}</div><div class="options">${opts.map((o, i) => `<label class="option"><input type="radio" name="q${n}" value="${o}"><span>${String.fromCharCode(65 + i)}. ${o}</span></label>`).join('')}</div><div class="result"></div>`; root.append(q);
+            }
+        }
+        function grade() { let correct = 0, answered = 0; document.querySelectorAll('.question').forEach(q => { const choice = q.querySelector('input:checked'), r = q.querySelector('.result'); q.classList.toggle('unanswered', !choice); if (!choice) { r.className = 'result'; r.innerHTML = ''; return } answered++; const ok = choice.value === q.dataset.answer; if (ok) correct++; r.className = 'result show ' + (ok ? 'ok' : 'no'); r.innerHTML = `<div class="ans">${ok ? '✓ 答對' : '✗ 正解：' + q.dataset.answer}</div><div class="explain">${q.dataset.why}</div>` }); document.body.classList.add('done'); document.getElementById('score').textContent = `${correct} / ${n} 題（已作答 ${answered} 題）` }
+        document.getElementById('grade').onclick = grade;
+        document.getElementById('show').onclick = () => { document.querySelectorAll('.question').forEach(q => { const r = q.querySelector('.result'); r.className = 'result show ok'; r.innerHTML = `<div class="ans">正解：${q.dataset.answer}</div><div class="explain">${q.dataset.why}</div>` }); document.getElementById('score').textContent = '已顯示全部答案' };
+        document.getElementById('reset').onclick = () => { document.querySelectorAll('input').forEach(i => i.checked = false); document.querySelectorAll('.result').forEach(r => { r.className = 'result'; r.innerHTML = '' }); document.querySelectorAll('.question').forEach(q => q.classList.remove('unanswered')); document.body.classList.remove('done'); document.getElementById('score').textContent = '尚未批改'; window.scrollTo({ top: 0, behavior: 'smooth' }) };
+    </script>
+</body>
+
+</html>
