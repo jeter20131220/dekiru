@@ -295,6 +295,7 @@
             }
         }
     </style>
+<link rel="stylesheet" href="./back-to-top.css">
 </head>
 
 <body>
@@ -404,6 +405,11 @@
         ];
         const lessons = [...new Set(R.map(x => x[0]))]; let active = '全部'; const F = document.getElementById('filters'), C = document.getElementById('content'), Q = document.getElementById('q'), E = document.getElementById('empty'); function filters() { ['全部', ...lessons].forEach(x => { let b = document.createElement('button'); b.textContent = x; b.className = x === active ? 'active' : ''; b.onclick = () => { active = x; F.innerHTML = ''; filters(); render() }; F.appendChild(b) }) } function render() { C.innerHTML = ''; let q = Q.value.trim().toLowerCase(), n = 0; for (let l of lessons) { if (active !== '全部' && active !== l) continue; let a = R.filter(r => r[0] === l && (!q || r.slice(1).join(' ').toLowerCase().includes(q))); if (!a.length) continue; n += a.length; let s = document.createElement('section'); s.className = 'lesson'; s.innerHTML = `<h2>${l} <small>｜${a.length} 個重點</small></h2><div class="scroll"><table><thead><tr><th>文法</th><th>接續</th><th>意思／用法</th><th>日文例句</th><th>中文翻譯</th></tr></thead><tbody>${a.map(r => `<tr><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="jp">${r[4]}</td><td class="zh">${r[5]}</td></tr>`).join('')}</tbody></table></div>`; C.appendChild(s) } E.style.display = n ? 'none' : 'block' } filters(); render(); Q.addEventListener('input', render);
     </script>
+<a class="back-to-top" href="#" aria-label="回到最上方" title="回到最上方">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
 </body>
 
 </html>

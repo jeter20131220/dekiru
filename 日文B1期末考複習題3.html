@@ -225,6 +225,7 @@
             }
         }
     </style>
+<link rel="stylesheet" href="./back-to-top.css">
 </head>
 
 <body>
@@ -327,6 +328,11 @@
         document.getElementById('show').onclick = () => { document.querySelectorAll('.question').forEach(q => { const r = q.querySelector('.result'); r.className = 'result show ok'; r.innerHTML = `<div class="ans">正解：${q.dataset.answer}</div><div class="explain">${q.dataset.why}</div>` }); document.getElementById('score').textContent = '已顯示全部答案' };
         document.getElementById('reset').onclick = () => { document.querySelectorAll('input').forEach(i => i.checked = false); document.querySelectorAll('.result').forEach(r => { r.className = 'result'; r.innerHTML = '' }); document.querySelectorAll('.question').forEach(q => q.classList.remove('unanswered')); document.body.classList.remove('done'); document.getElementById('score').textContent = '尚未批改'; window.scrollTo({ top: 0, behavior: 'smooth' }) };
     </script>
+<a class="back-to-top" href="#" aria-label="回到最上方" title="回到最上方">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
 </body>
 
 </html>

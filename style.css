@@ -75,3 +75,125 @@
   color: var(--muted);
   font-size: .875rem;
 }
+
+.lesson-reference {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.lesson-reference h3 {
+  margin: 0 0 10px;
+}
+.lesson-reference th[scope="rowgroup"] {
+  position: static;
+  background: #f7f9fd;
+}
+.lesson-reference ruby {
+  ruby-position: over;
+}
+
+.kanji-page ruby {
+  ruby-position: over;
+}
+.kanji-page rt {
+  color: var(--blue);
+  font-size: .65em;
+}
+.kanji-grid,
+.kanji-practice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+.kanji-card {
+  padding: 16px 18px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.kanji-card h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 10px;
+  font-size: 1.8rem;
+}
+.kanji-card-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  color: var(--blue);
+  font-size: 1rem;
+}
+.kanji-card h3 small {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 500;
+}
+.kanji-words,
+.kanji-examples,
+.kanji-practice {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kanji-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.kanji-words li,
+.kanji-practice form {
+  background: #f7f9fd;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.kanji-examples {
+  margin-top: 12px;
+}
+.kanji-examples li + li {
+  margin-top: 8px;
+}
+.kanji-examples .zh {
+  display: block;
+}
+.kanji-practice form {
+  padding: 10px 12px;
+}
+.kanji-practice label {
+  display: block;
+}
+.kanji-practice input {
+  display: block;
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+.kanji-practice button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.kanji-practice output {
+  display: block;
+  color: var(--ink);
+}
+.kanji-practice-answer {
+  margin: 4px 0 0;
+}
+@media print {
+  .kanji-card {
+    break-inside: avoid;
+  }
+}
