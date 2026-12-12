@@ -197,3 +197,26 @@
     break-inside: avoid;
   }
 }
+
+.kanji-glossary th,
+.kanji-glossary td {
+  padding: 8px clamp(8px, 2vw, 16px);
+  vertical-align: middle;
+}
+.kanji-glossary th {
+  position: static;
+  background: #edf2fa;
+}
+.kanji-glossary td[lang="ja"] {
+  width: 48%;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.kanji-glossary th + th,
+.kanji-glossary td + td {
+  border-left: 1px solid var(--line);
+}
+.kanji-glossary td.zh {
+  background: #f4f7fb;
+  font-size: .9375rem;
+}
